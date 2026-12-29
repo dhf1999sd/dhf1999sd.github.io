@@ -24,6 +24,7 @@
     content="Time-sensitive networking, programmable network hardware, and real-time embedded systems." />
   <meta name="twitter:image" content="https://dhf1999sd.github.io/og-image.png" />
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <script type="application/ld+json">
     {
@@ -79,12 +80,70 @@
       src: url("fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
     }
 
+    /* Metric-matched fallbacks.
+       Until Inter / Newsreader arrive, text is laid out with a system font. If that font
+       is narrower or wider, words jump to another line when the swap happens (layout
+       shift). These faces scale the usual system fonts to the same average width and
+       vertical metrics as the web fonts, so most line breaks stay put. The size-adjust
+       values were measured against the text on this page. */
     @font-face {
-      font-family: "Newsreader";
+      font-family: "Inter Fallback Roboto";
+      font-style: normal;
+      src: local("Roboto");
+      size-adjust: 107.2%;
+      ascent-override: 90.37%;
+      descent-override: 22.5%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Inter Fallback Roboto";
       font-style: italic;
-      font-weight: 200 800;
-      font-display: swap;
-      src: url("fonts/newsreader-latin-wght-italic.woff2") format("woff2-variations");
+      src: local("Roboto Italic");
+      size-adjust: 110.9%;
+      ascent-override: 87.36%;
+      descent-override: 21.75%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Inter Fallback Arial";
+      font-style: normal;
+      src: local("Arial"), local("Helvetica"), local("Liberation Sans"), local("Arimo");
+      size-adjust: 106.3%;
+      ascent-override: 91.14%;
+      descent-override: 22.69%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Inter Fallback Arial";
+      font-style: italic;
+      src: local("Arial Italic"), local("Helvetica Oblique"), local("Liberation Sans Italic"), local("Arimo Italic");
+      size-adjust: 108%;
+      ascent-override: 89.7%;
+      descent-override: 22.33%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Newsreader Fallback Noto Serif";
+      font-style: normal;
+      src: local("Noto Serif");
+      size-adjust: 90.6%;
+      ascent-override: 81.13%;
+      descent-override: 29.25%;
+      line-gap-override: 0%;
+    }
+
+    @font-face {
+      font-family: "Newsreader Fallback Georgia";
+      font-style: normal;
+      src: local("Georgia");
+      size-adjust: 97%;
+      ascent-override: 75.77%;
+      descent-override: 27.32%;
+      line-gap-override: 0%;
     }
 
     :root {
@@ -112,9 +171,11 @@
     }
 
     body {
+      margin: 0;
       font-family:
-        "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+        "Inter", "Inter Fallback Roboto", "Inter Fallback Arial", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+        "Liberation Sans", sans-serif;
       font-size: 16px;
       line-height: 1.6;
       font-weight: 400;
@@ -139,7 +200,7 @@
       color: var(--text);
     }
 
-    body.dark-mode ::selection {
+    html.dark-mode ::selection {
       background: rgba(141, 189, 240, 0.22);
     }
 
@@ -165,12 +226,12 @@
       background-clip: content-box;
     }
 
-    body.dark-mode ::-webkit-scrollbar-thumb {
+    html.dark-mode ::-webkit-scrollbar-thumb {
       background: rgba(150, 165, 190, 0.24);
       background-clip: content-box;
     }
 
-    body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    html.dark-mode ::-webkit-scrollbar-thumb:hover {
       background: rgba(150, 165, 190, 0.42);
       background-clip: content-box;
     }
@@ -188,7 +249,7 @@
       border-radius: 6px;
     }
 
-    body.dark-mode {
+    html.dark-mode {
       --bg: #060b14;
       --text: #e6edf7;
       --muted: #9ca9c2;
@@ -251,12 +312,14 @@
       object-fit: cover;
     }
 
-    body.dark-mode .avatar-ring {
+    html.dark-mode .avatar-ring {
       box-shadow: 0 4px 26px rgba(0, 0, 0, 0.45);
     }
 
     h1 {
-      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-family:
+        "Newsreader", "Newsreader Fallback Noto Serif", "Newsreader Fallback Georgia",
+        Georgia, "Times New Roman", serif;
       font-size: 42px;
       font-weight: 600;
       line-height: 1.06;
@@ -265,7 +328,9 @@
     }
 
     h2 {
-      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-family:
+        "Newsreader", "Newsreader Fallback Noto Serif", "Newsreader Fallback Georgia",
+        Georgia, "Times New Roman", serif;
       font-size: 20px;
       font-weight: 600;
       letter-spacing: -0.008em;
@@ -278,7 +343,7 @@
           rgba(0, 0, 0, 0)) 1;
     }
 
-    body.dark-mode h2 {
+    html.dark-mode h2 {
       border-image: linear-gradient(to right,
           rgba(255, 255, 255, 0.12),
           rgba(255, 255, 255, 0.04) 55%,
@@ -322,7 +387,7 @@
       color: #24292f;
     }
 
-    body.dark-mode .links a {
+    html.dark-mode .links a {
       color: #e6edf7;
     }
 
@@ -358,7 +423,7 @@
 
     .edu-dot {
       position: absolute;
-      left: -29px;
+      left: -32px;
       top: 7px;
       width: 12px;
       height: 12px;
@@ -368,7 +433,7 @@
     }
 
     .edu-when {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 650;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -388,16 +453,6 @@
       line-height: 1.5;
     }
 
-    button.cta {
-      -webkit-appearance: none;
-      appearance: none;
-      background: none;
-      border: none;
-      font: inherit;
-      cursor: pointer;
-      color: var(--link);
-    }
-
     .section {
       margin-top: 14px;
       margin-bottom: 8px;
@@ -406,15 +461,16 @@
     .section p {
       font-size: 15.5px;
       line-height: 1.66;
+      max-width: 60ch;
     }
 
-    .section h2+ul:not(.publication-list) {
+    .section h2+ul:not(.publication-list):not(.edu-list) {
       list-style: disc;
       padding-left: 22px;
       margin-left: 0;
     }
 
-    .section h2+ul:not(.publication-list) li {
+    .section h2+ul:not(.publication-list):not(.edu-list) li {
       margin-bottom: 10px;
       line-height: 1.6;
     }
@@ -444,7 +500,7 @@
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
     }
 
-    body.dark-mode .publication-list li:hover {
+    html.dark-mode .publication-list li:hover {
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
     }
 
@@ -458,7 +514,7 @@
     .tag {
       display: inline-flex;
       align-items: center;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.02em;
       padding: 2px 8px;
@@ -473,12 +529,12 @@
 
     .tag-a {
       background: rgba(217, 119, 6, 0.1);
-      color: #b45309;
+      color: #92400e;
     }
 
     .tag-b {
       background: rgba(37, 99, 235, 0.09);
-      color: #2563eb;
+      color: #1d4ed8;
     }
 
     .tag-c {
@@ -488,31 +544,33 @@
 
     .tag-jcr {
       background: rgba(22, 163, 74, 0.1);
-      color: #15803d;
+      color: #166534;
     }
 
-    body.dark-mode .tag-a {
+    html.dark-mode .tag-a {
       background: rgba(251, 191, 36, 0.14);
       color: #fbbf24;
     }
 
-    body.dark-mode .tag-b {
+    html.dark-mode .tag-b {
       background: rgba(141, 189, 240, 0.14);
       color: #8dbdf0;
     }
 
-    body.dark-mode .tag-c {
+    html.dark-mode .tag-c {
       background: rgba(148, 163, 184, 0.14);
       color: #94a3b8;
     }
 
-    body.dark-mode .tag-jcr {
+    html.dark-mode .tag-jcr {
       background: rgba(74, 222, 128, 0.14);
       color: #4ade80;
     }
 
     .pub-title {
-      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-family:
+        "Newsreader", "Newsreader Fallback Noto Serif", "Newsreader Fallback Georgia",
+        Georgia, "Times New Roman", serif;
       font-size: 16.5px;
       font-weight: 500;
       color: var(--text);
@@ -600,7 +658,7 @@
         border-color 0.2s ease;
     }
 
-    body.dark-mode .icon-chip {
+    html.dark-mode .icon-chip {
       background: linear-gradient(160deg,
           rgba(38, 52, 74, 0.95),
           rgba(28, 40, 60, 0.88));
@@ -610,27 +668,27 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
-    body.dark-mode .cta .icon {
+    html.dark-mode .cta .icon {
       stroke: #8dbdf0;
     }
 
-    body.dark-mode .cta-text {
+    html.dark-mode .cta-text {
       color: #a9cbef;
       text-shadow: none;
     }
 
-    body.dark-mode .cta[data-kind="code"] .icon-chip {
+    html.dark-mode .cta[data-kind="code"] .icon-chip {
       background: linear-gradient(160deg,
           rgba(52, 46, 82, 0.95),
           rgba(40, 36, 66, 0.88));
       border-color: rgba(140, 126, 210, 0.32);
     }
 
-    body.dark-mode .cta[data-kind="code"] .icon {
+    html.dark-mode .cta[data-kind="code"] .icon {
       stroke: #b9adf0;
     }
 
-    body.dark-mode .cta[data-kind="code"] .cta-text {
+    html.dark-mode .cta[data-kind="code"] .cta-text {
       color: #c3b8f2;
     }
 
@@ -730,7 +788,7 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
     }
 
-    body.dark-mode .theme-toggle:hover {
+    html.dark-mode .theme-toggle:hover {
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
     }
 
@@ -762,12 +820,12 @@
       transform: rotate(-90deg) scale(0.55);
     }
 
-    body.dark-mode .theme-toggle .icon-sun {
+    html.dark-mode .theme-toggle .icon-sun {
       opacity: 0;
       transform: rotate(90deg) scale(0.55);
     }
 
-    body.dark-mode .theme-toggle .icon-moon {
+    html.dark-mode .theme-toggle .icon-moon {
       opacity: 1;
       transform: rotate(0deg) scale(1);
     }
@@ -816,6 +874,14 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      body {
+        transition: none;
+      }
+
       .wind-layer {
         display: none;
       }
@@ -874,16 +940,49 @@
       text-decoration: underline;
     }
 
-    body.dark-mode .cv-link {
+    html.dark-mode .cv-link {
       color: #fb7185;
     }
+
+    @media print {
+      .theme-toggle,
+      .wind-layer {
+        display: none;
+      }
+    }
   </style>
+
+  <script>
+    // Apply the saved or system theme before anything paints, so dark mode never flashes white.
+    (function () {
+      try {
+        var mode = localStorage.getItem("theme-mode");
+        var dark =
+          mode === "dark" ||
+          (mode !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark-mode");
+      } catch (e) { }
+    })();
+  </script>
 
 </head>
 
 <body>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <symbol id="icon-pdf" viewBox="0 0 24 24">
+      <path d="M6.5 2.5h7L18.5 7v13.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" />
+      <path d="M13 2.5V7h5.5" stroke-linejoin="round" />
+      <path d="M8 9.5h2.5" stroke-width="1.7" />
+      <path d="M8 12.5h5M8 15.5h8M8 18h6" stroke-width="1.4" opacity="0.7" />
+    </symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24">
+      <path d="M8.5 8.5L4 12l4.5 3.5" stroke-linejoin="round" />
+      <path d="M15.5 8.5L20 12l-4.5 3.5" stroke-linejoin="round" />
+      <path d="M13.5 6.5l-3 11" stroke-linecap="round" />
+    </symbol>
+  </svg>
   <div id="windLayer" class="wind-layer" aria-hidden="true"></div>
-  <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false"
+  <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme"
     title="Switch to dark theme">
     <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="4" />
@@ -894,7 +993,7 @@
       <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" />
     </svg>
   </button>
-  <div class="container-max">
+  <main class="container-max">
     <section class="hero">
       <div class="avatar-ring">
         <img id="myPicture" class="avatar" src="avatar.webp" alt="Wenxue Wu" width="132" height="132" />
@@ -905,7 +1004,7 @@
           title="Google Scholar">
           <img src="scholar.png" alt="Google Scholar" width="21" height="21" />
         </a>
-        <a href="https://orcid.org/0009-0009-3551-606X" target="_blank" rel="noopener me" title="ORCID">
+        <a href="https://orcid.org/0009-0009-3551-606X" target="_blank" rel="noopener me" title="ORCID" aria-label="ORCID">
           <svg viewBox="0 0 72 72" aria-hidden="true">
             <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
               <g fill-rule="nonzero">
@@ -927,14 +1026,14 @@
             </g>
           </svg>
         </a>
-        <a href="https://github.com/dhf1999sd" target="_blank" rel="noopener me" title="GitHub">
+        <a href="https://github.com/dhf1999sd" target="_blank" rel="noopener me" title="GitHub" aria-label="GitHub">
           <svg class="gh" viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
           </svg>
         </a>
         <a href="https://www.researchgate.net/profile/Wenxue-Wu-8?ev=hdr_xprf" target="_blank" rel="noopener me"
-          title="ResearchGate">
+          title="ResearchGate" aria-label="ResearchGate">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect width="24" height="24" rx="5.4" fill="#00CCBB" />
             <g fill="#ffffff" transform="translate(4.92 4.92) scale(0.59)">
@@ -943,7 +1042,7 @@
             </g>
           </svg>
         </a>
-        <a href="mailto:wuwx2024@lzu.edu.cn" title="Email">
+        <a href="mailto:wuwx2024@lzu.edu.cn" title="Email" aria-label="Email">
           <svg viewBox="0 0 512 512" aria-hidden="true">
             <path d="m76 190v171q0 30 30 30h52V190" fill="#4285f4" />
             <path d="m354 190v201h52q30 0 30-30V190" fill="#34a853" />
@@ -1009,17 +1108,14 @@
             Liu, Yanying Ma,
             Fengyuan Ren</div>
           <div class="pub-actions">
-            <a href="https://doi.org/10.1109/TNSM.2026.3733170" data-kind="pdf" target="_blank" rel="noopener"
-              class="cta" aria-label="PDF">
+            <a href="https://doi.org/10.1109/TNSM.2026.3733170" data-kind="doi" target="_blank" rel="noopener"
+              class="cta" aria-label="DOI">
               <span class="icon-chip">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.5 2.5h7L18.5 7v13.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" />
-                  <path d="M13 2.5V7h5.5" stroke-linejoin="round" />
-                  <path d="M8 9.5h2.5" stroke-width="1.7" />
-                  <path d="M8 12.5h5M8 15.5h8M8 18h6" stroke-width="1.4" opacity="0.7" />
+                  <use href="#icon-pdf" />
                 </svg>
               </span>
-              <span class="cta-text">PDF</span>
+              <span class="cta-text">DOI</span>
             </a>
           </div>
         </li>
@@ -1034,25 +1130,20 @@
           <div class="pub-authors"><strong>Wenxue Wu</strong>, Tong Zhang, Zhen Li, Liwei Zhang, Hao Yang, Fengyuan Ren
           </div>
           <div class="pub-actions">
-            <a href="https://ieeexplore.ieee.org/document/11455258" data-kind="pdf" target="_blank" class="cta"
-              aria-label="PDF">
+            <a href="https://doi.org/10.1109/TCAD.2026.3677291" data-kind="doi" target="_blank" rel="noopener" class="cta"
+              aria-label="DOI">
               <span class="icon-chip">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.5 2.5h7L18.5 7v13.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" />
-                  <path d="M13 2.5V7h5.5" stroke-linejoin="round" />
-                  <path d="M8 9.5h2.5" stroke-width="1.7" />
-                  <path d="M8 12.5h5M8 15.5h8M8 18h6" stroke-width="1.4" opacity="0.7" />
+                  <use href="#icon-pdf" />
                 </svg>
               </span>
-              <span class="cta-text">PDF</span>
+              <span class="cta-text">DOI</span>
             </a>
             <a href="https://github.com/dhf1999sd/MQ" data-kind="code" target="_blank" rel="noopener" class="cta"
               aria-label="Code">
               <span class="icon-chip">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8.5 8.5L4 12l4.5 3.5" stroke-linejoin="round" />
-                  <path d="M15.5 8.5L20 12l-4.5 3.5" stroke-linejoin="round" />
-                  <path d="M13.5 6.5l-3 11" stroke-linecap="round" />
+                  <use href="#icon-code" />
                 </svg>
               </span>
               <span class="cta-text">Code</span>
@@ -1069,15 +1160,11 @@
           <div class="pub-authors"><strong>Wenxue Wu</strong>, Tong Zhang, Wanchun Jiang, Wufan Wang, Zhen Li, Fengyuan
             Ren</div>
           <div class="pub-actions">
-            <!-- DOI 10.1145/3770743.3803920 is not registered yet; replace with the permanent DOI link once it resolves. -->
-            <a href="https://dl.acm.org/doi/10.1145/3770743.3803920"
+            <a href="https://doi.org/10.1145/3770743.3803920"
               data-kind="pdf" target="_blank" rel="noopener" class="cta" aria-label="PDF">
               <span class="icon-chip">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.5 2.5h7L18.5 7v13.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" />
-                  <path d="M13 2.5V7h5.5" stroke-linejoin="round" />
-                  <path d="M8 9.5h2.5" stroke-width="1.7" />
-                  <path d="M8 12.5h5M8 15.5h8M8 18h6" stroke-width="1.4" opacity="0.7" />
+                  <use href="#icon-pdf" />
                 </svg>
               </span>
               <span class="cta-text">PDF</span>
@@ -1096,17 +1183,14 @@
           <div class="pub-authors">Hao Yang, Tong Zhang, Xiaoqin Feng, Yanying Ma, Liwei Zhang, Ping Liu, <strong>Wenxue
               Wu</strong>, Feng Jing, Fengyuan Ren</div>
           <div class="pub-actions">
-            <a href="https://ieeexplore.ieee.org/document/11496649" data-kind="pdf" target="_blank" class="cta"
-              aria-label="PDF">
+            <a href="https://doi.org/10.1109/JIOT.2026.3688235" data-kind="doi" target="_blank" rel="noopener" class="cta"
+              aria-label="DOI">
               <span class="icon-chip">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.5 2.5h7L18.5 7v13.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" />
-                  <path d="M13 2.5V7h5.5" stroke-linejoin="round" />
-                  <path d="M8 9.5h2.5" stroke-width="1.7" />
-                  <path d="M8 12.5h5M8 15.5h8M8 18h6" stroke-width="1.4" opacity="0.7" />
+                  <use href="#icon-pdf" />
                 </svg>
               </span>
-              <span class="cta-text">PDF</span>
+              <span class="cta-text">DOI</span>
             </a>
           </div>
         </li>
@@ -1121,14 +1205,11 @@
           <div class="pub-authors"><strong>Wenxue Wu</strong>, Tong Zhang, Zhen Li, Xiaoqin Feng, Liwei Zhang, Fengyuan
             Ren</div>
           <div class="pub-actions">
-            <a href="https://dl.acm.org/doi/epdf/10.1145/3718087" data-kind="pdf" target="_blank" class="cta"
+            <a href="https://dl.acm.org/doi/epdf/10.1145/3718087" data-kind="pdf" target="_blank" rel="noopener" class="cta"
               aria-label="PDF">
               <span class="icon-chip">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.5 2.5h7L18.5 7v13.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" />
-                  <path d="M13 2.5V7h5.5" stroke-linejoin="round" />
-                  <path d="M8 9.5h2.5" stroke-width="1.7" />
-                  <path d="M8 12.5h5M8 15.5h8M8 18h6" stroke-width="1.4" opacity="0.7" />
+                  <use href="#icon-pdf" />
                 </svg>
               </span>
               <span class="cta-text">PDF</span>
@@ -1137,9 +1218,7 @@
               aria-label="Code">
               <span class="icon-chip">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8.5 8.5L4 12l4.5 3.5" stroke-linejoin="round" />
-                  <path d="M15.5 8.5L20 12l-4.5 3.5" stroke-linejoin="round" />
-                  <path d="M13.5 6.5l-3 11" stroke-linecap="round" />
+                  <use href="#icon-code" />
                 </svg>
               </span>
               <span class="cta-text">Code</span>
@@ -1156,17 +1235,14 @@
           <div class="pub-authors"><strong>Wenxue Wu</strong>, Tong Zhang, Zhen Li, Xiaoqin Feng, Liwei Zhang, Fengyuan
             Ren</div>
           <div class="pub-actions">
-            <a href="https://ieeexplore.ieee.org/document/10546696/" data-kind="pdf" target="_blank" class="cta"
-              aria-label="PDF">
+            <a href="https://doi.org/10.23919/DATE58400.2024.10546696" data-kind="doi" target="_blank" rel="noopener" class="cta"
+              aria-label="DOI">
               <span class="icon-chip">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.5 2.5h7L18.5 7v13.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" />
-                  <path d="M13 2.5V7h5.5" stroke-linejoin="round" />
-                  <path d="M8 9.5h2.5" stroke-width="1.7" />
-                  <path d="M8 12.5h5M8 15.5h8M8 18h6" stroke-width="1.4" opacity="0.7" />
+                  <use href="#icon-pdf" />
                 </svg>
               </span>
-              <span class="cta-text">PDF</span>
+              <span class="cta-text">DOI</span>
             </a>
           </div>
         </li>
@@ -1181,17 +1257,14 @@
             Fengyuan
             Ren</div>
           <div class="pub-actions">
-            <a href="https://ieeexplore.ieee.org/document/10546689" data-kind="pdf" target="_blank" class="cta"
-              aria-label="PDF">
+            <a href="https://doi.org/10.23919/DATE58400.2024.10546689" data-kind="doi" target="_blank" rel="noopener" class="cta"
+              aria-label="DOI">
               <span class="icon-chip">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.5 2.5h7L18.5 7v13.5a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" />
-                  <path d="M13 2.5V7h5.5" stroke-linejoin="round" />
-                  <path d="M8 9.5h2.5" stroke-width="1.7" />
-                  <path d="M8 12.5h5M8 15.5h8M8 18h6" stroke-width="1.4" opacity="0.7" />
+                  <use href="#icon-pdf" />
                 </svg>
               </span>
-              <span class="cta-text">PDF</span>
+              <span class="cta-text">DOI</span>
             </a>
           </div>
         </li>
@@ -1227,7 +1300,7 @@
         var raw = document.lastModified;
         // Fallback shown only when the server omits Last-Modified.
         // Keep this date in sync with the latest content change.
-        var fallbackDate = new Date("2026-10-12T00:00:00Z");
+        var fallbackDate = new Date("2026-12-29T00:00:00Z");
         var lastUpdateDate = raw ? new Date(raw) : fallbackDate;
         if (isNaN(lastUpdateDate.getTime())) {
           lastUpdateDate = fallbackDate;
@@ -1242,7 +1315,7 @@
       updateLastUpdateTime();
     </script>
 
-  </div>
+  </main>
   <script>
     (function () {
       var storageKey = "theme-mode";
@@ -1267,9 +1340,8 @@
 
       function applyTheme() {
         var dark = resolvedMode() === "dark";
-        document.body.classList.toggle("dark-mode", dark);
+        document.documentElement.classList.toggle("dark-mode", dark);
         var label = dark ? "Switch to light theme" : "Switch to dark theme";
-        btn.setAttribute("aria-pressed", String(dark));
         btn.setAttribute("aria-label", label);
         btn.title = label;
       }
